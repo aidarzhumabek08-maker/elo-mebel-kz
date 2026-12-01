@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELO MEBEL — Корпусная и мягкая мебель на заказ в Алматы | 3D Конфигуратор</title>
+  <meta name="description" content="ELO MEBEL (@elo_mebel.kz) — корпусная и мягкая мебель на заказ в Алматы под ключ за 15–18 дней. Кухни, шкафы-купе, диваны, кровати, туалетные столики. 3D-калькулятор, рассрочка Kaspi и Jusan Bank, скидка 5% свыше 3 млн ₸.">
+  <meta name="theme-color" content="#0d0c0b">
+  <meta property="og:title" content="ELO MEBEL — 3D Мебельное Ателье в Алматы (@elo_mebel.kz)">
+  <meta property="og:description" content="Интерактивный 3D-конфигуратор мебели, расчёт стоимости в тенге, рассрочка Kaspi / Jusan и портфолио из Instagram.">
+  <meta property="og:image" content="assets/images/hero-kitchen.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Custom Luxury Aura Cursor (Desktop) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Cinematic Split-Curtain Architectural Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-curtain top"></div>
+    <div class="preloader-curtain bottom"></div>
+    <div class="preloader-center">
+      <div class="preloader-frame">E</div>
+      <div class="preloader-brand">ELO <span>MEBEL</span></div>
+      <div class="preloader-counter" id="preloaderCounter">00%</div>
+      <div class="preloader-bar"><div class="preloader-bar-fill" id="preloaderFill"></div></div>
+      <div class="preloader-sub">Алматы · 3D Мебельное Ателье · @elo_mebel.kz</div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="ELO MEBEL Главная">
+        <div class="logo-mark">E</div>
+        <div class="logo-text">
+          <span class="logo-name">ELO MEBEL</span>
+          <span class="logo-sub">@elo_mebel.kz · Алматы</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Навигация">
+        <a href="#catalog" data-i18n="navCatalog">Из Instagram</a>
+        <a href="#lighting" data-i18n="navLight">Свет и материалы</a>
+        <a href="#configurator" data-i18n="navCalc">3D Калькулятор</a>
+        <a href="#process" data-i18n="navProcess">Этапы</a>
+        <a href="#b2b" data-i18n="navB2b">Присадка B2B</a>
+        <a href="#reviews" data-i18n="navReviews">Отзывы</a>
+        <button type="button" class="btn btn-gold mobile-nav-cta" data-open-modal data-i18n="ctaMeasure">Бесплатный замер</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Язык">
+          <button type="button" class="lang-btn active" data-lang="ru">РУС</button>
+          <button type="button" class="lang-btn" data-lang="kz">ҚАЗ</button>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm magnetic" data-open-modal data-i18n="ctaMeasure">
+          Бесплатный замер
+        </button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- HERO SECTION                                                        -->
+  <!-- =================================================================== -->
+  <section class="hero" id="top">
+    <div class="hero-bg-photo" id="heroBgPhoto" aria-hidden="true"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <canvas id="heroParticles" aria-hidden="true"></canvas>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge hero-stagger d1">
+          <span class="pulse-dot"></span>
+          <span data-i18n="heroBadge">@elo_mebel.kz · Алматы и область · Мебель на заказ</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-line-mask"><span class="hero-line-inner" data-i18n="heroLine1">Создадим <em>мебель мечты</em></span></span>
+          <span class="hero-line-mask"><span class="hero-line-inner" data-i18n="heroLine2">с архитектурной</span></span>
+          <span class="hero-line-mask"><span class="hero-line-inner" data-i18n="heroLine3">точностью под ключ</span></span>
+        </h1>
+
+        <p class="hero-desc hero-stagger d2" data-i18n="heroDesc">
+          Корпусная и мягкая мебель на заказ в Алматы: от бесплатного замера и 3D-проекта до станочной присадки ЧПУ и чистой установки за <strong>15–18 календарных дней</strong>. Рассрочка <strong>Kaspi Bank</strong> и <strong>Jusan Bank</strong>.
+        </p>
+
+        <div class="hero-cta-row hero-stagger d3">
+          <a href="#configurator" class="btn btn-gold magnetic" data-i18n="heroCtaPrimary">
+            ✦ Рассчитать в 3D-калькуляторе
+          </a>
+          <a href="https://wa.me/77762010051?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B5%D0%B1%D0%B5%D0%BB%D1%8C%20%D0%B2%20ELO%20MEBEL!" target="_blank" rel="noopener" class="btn btn-outline magnetic" data-i18n="heroCtaWa">
+            Написать в WhatsApp
+          </a>
+        </div>
+
+        <div class="hero-metrics hero-stagger d4">
+          <div class="metric-item">
+            <strong data-count="13944" data-suffix="+">13 944+</strong>
+            <span data-i18n="statFollowers">подписчиков в Instagram</span>
+          </div>
+          <div class="metric-item">
+            <strong data-count="353" data-suffix="+">353+</strong>
+            <span data-i18n="statProjects">реализованных проектов</span>
+          </div>
+          <div class="metric-item">
+            <strong>15–18</strong>
+            <span data-i18n="statDays">дней изготовление</span>
+          </div>
+          <div class="metric-item">
+            <strong>−5%</strong>
+            <span data-i18n="statDiscount">скидка от 3 млн ₸</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Stage right in Hero -->
+      <div class="hero-3d-stage hero-stagger d5 spotlight-card">
+        <div class="hero-3d-header">
+          <span class="stage-pill">◈ LIVE 3D ПРЕВЬЮ</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="cam-btn" id="heroNightToggle">☾ Вечер</button>
+            <button type="button" class="cam-btn" id="heroExplodeToggle">3D Присадка</button>
+          </div>
+        </div>
+
+        <div class="hero-3d-canvas-wrap" data-cursor="3D">
+          <canvas id="hero3dCanvas"></canvas>
+          <div class="hero-3d-hint">↻ Вращайте мышью · Колесо — зум</div>
+        </div>
+
+        <div class="hero-3d-switcher">
+          <button type="button" class="mini-chip active" data-hero-model="kitchen">Кухня</button>
+          <button type="button" class="mini-chip" data-hero-model="wardrobe">Шкаф-купе</button>
+          <button type="button" class="mini-chip" data-hero-model="sofa">Диван</button>
+          <button type="button" class="mini-chip" data-hero-model="bed">Кровать</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-cue" aria-hidden="true">
+      <div class="scroll-mouse"></div>
+      <span>Листайте вниз</span>
+    </div>
+  </section>
+
+  <!-- Marquee Trust Strip -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-item"><b>KASPI BANK</b> 0-0-12 / 0-0-24 <span class="marquee-sep">✦</span></div>
+      <div class="marquee-item"><b>JUSAN BANK</b> РАССРОЧКА <span class="marquee-sep">✦</span></div>
+      <div class="marquee-item">СРОК ИЗГОТОВЛЕНИЯ <b>15–18 ДНЕЙ</b> <span class="marquee-sep">✦</span></div>
+      <div class="marquee-item"><b>5% СКИДКА</b> ПРИ ЗАКАЗЕ СВЫШЕ 3 МЛН ₸ <span class="marquee-sep">✦</span></div>
+      <div class="marquee-item"><b>БЕСПЛАТНЫЙ ЗАМЕР</b> И 3D-ДИЗАЙН ПРОЕКТ <span class="marquee-sep">✦</span></div>
+      <div class="marquee-item">ТОЧНАЯ <b>ПРИСАДКА НА СТАНКАХ ЧПУ</b> <span class="marquee-sep">✦</span></div>
+      <div class="marquee-item"><b>KASPI BANK</b> 0-0-12 / 0-0-24 <span class="marquee-sep">✦</span></div>
+      <div class="marquee-item"><b>JUSAN BANK</b> РАССРОЧКА <span class="marquee-sep">✦</span></div>
+      <div class="marquee-item">СРОК ИЗГОТОВЛЕНИЯ <b>15–18 ДНЕЙ</b> <span class="marquee-sep">✦</span></div>
+      <div class="marquee-item"><b>5% СКИДКА</b> ПРИ ЗАКАЗЕ СВЫШЕ 3 МЛН ₸ <span class="marquee-sep">✦</span></div>
+      <div class="marquee-item"><b>БЕСПЛАТНЫЙ ЗАМЕР</b> И 3D-ДИЗАЙН ПРОЕКТ <span class="marquee-sep">✦</span></div>
+      <div class="marquee-item">ТОЧНАЯ <b>ПРИСАДКА НА СТАНКАХ ЧПУ</b> <span class="marquee-sep">✦</span></div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- INSTAGRAM HIGHLIGHTS & FURNITURE COLLECTION                         -->
+  <!-- =================================================================== -->
+  <section class="section section-ivory" id="catalog">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="eyebrow" data-i18n="catEyebrow">Коллекция из Instagram</div>
+          <h2 class="section-title" data-i18n="catTitle">Мебель из актуальных <em>@elo_mebel.kz</em></h2>
+        </div>
+        <p class="section-subtitle">
+          Нажмите на любое фото для полноэкранного просмотра или откройте понравившуюся мебель прямо в живом 3D-калькуляторе.
+        </p>
+      </div>
+
+      <!-- Authentic Instagram Profile Bar & Story Highlights -->
+      <div class="ig-highlights-wrap reveal">
+        <div class="ig-profile-bar">
+          <div class="ig-profile-left">
+            <div class="ig-avatar-ring">
+              <div class="ig-avatar-inner">ELO</div>
+            </div>
+            <div>
+              <div class="ig-handle">
+                @elo_mebel.kz
+                <span class="ig-verified" title="Профиль Instagram">✓</span>
+              </div>
+              <div class="ig-meta">
+                Корпусная мебель · Мягкая мебель · На заказ · Алматы · <strong>353 публикации</strong> · <strong>13 944 подписчика</strong>
+              </div>
+            </div>
+          </div>
+          <a href="https://www.instagram.com/elo_mebel.kz/" target="_blank" rel="noopener" class="btn btn-dark btn-sm magnetic">
+            Открыть Instagram ↗
+          </a>
+        </div>
+
+        <div class="ig-highlights" role="tablist" aria-label="Категории из Instagram">
+          <button type="button" class="ig-story-btn active" data-filter="all">
+            <div class="ig-story-ring"><div class="ig-story-thumb"><img src="assets/images/hero-kitchen.jpg" alt="Все проекты"></div></div>
+            <span class="ig-story-label">Все работы</span>
+          </button>
+          <button type="button" class="ig-story-btn" data-filter="kitchen">
+            <div class="ig-story-ring"><div class="ig-story-thumb"><img src="assets/images/hero-kitchen.jpg" alt="Кухня"></div></div>
+            <span class="ig-story-label">КУХНЯ</span>
+          </button>
+          <button type="button" class="ig-story-btn" data-filter="wardrobe">
+            <div class="ig-story-ring"><div class="ig-story-thumb"><img src="assets/images/cat-wardrobe.jpg" alt="Шкаф-купе"></div></div>
+            <span class="ig-story-label">ШКАФ-КУПЕ</span>
+          </button>
+          <button type="button" class="ig-story-btn" data-filter="sofa">
+            <div class="ig-story-ring"><div class="ig-story-thumb"><img src="assets/images/cat-sofa.jpg" alt="Диван"></div></div>
+            <span class="ig-story-label">ДИВАН</span>
+          </button>
+          <button type="button" class="ig-story-btn" data-filter="bed">
+            <div class="ig-story-ring"><div class="ig-story-thumb"><img src="assets/images/cat-bed.jpg" alt="Кровать"></div></div>
+            <span class="ig-story-label">КРОВАТЬ</span>
+          </button>
+          <button type="button" class="ig-story-btn" data-filter="vanity">
+            <div class="ig-story-ring"><div class="ig-story-thumb"><img src="assets/images/cat-vanity.jpg" alt="Туалетный столик"></div></div>
+            <span class="ig-story-label">ТУАЛЕТНЫЙ СТОЛИК</span>
+          </button>
+          <button type="button" class="ig-story-btn" data-filter="tvzone">
+            <div class="ig-story-ring"><div class="ig-story-thumb"><img src="assets/images/cat-tvzone.jpg" alt="ТВ-зона"></div></div>
+            <span class="ig-story-label">ТВ-ЗОНА</span>
+          </button>
+          <button type="button" class="ig-story-btn" data-filter="installment">
+            <div class="ig-story-ring"><div class="ig-story-thumb" style="color:var(--gold-light);font-weight:800;font-size:0.9rem;">0-0-24</div></div>
+            <span class="ig-story-label">РАССРОЧКА</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Signature Furniture Cards -->
+      <div class="catalog-grid">
+        <article class="furniture-card reveal" data-cat="kitchen">
+          <div class="card-media" data-lightbox data-cursor="ФОТО">
+            <img src="assets/images/hero-kitchen.jpg" alt="Кухонный гарнитур на заказ ELO MEBEL Алматы" loading="lazy">
+            <span class="card-tag">Хит Instagram</span>
+            <span class="card-3d-badge">◈ 3D</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Кухни на заказ с МДФ-фасадами</h3>
+            <p class="card-desc">Прямые, угловые, П-образные и кухни с островом до потолка. Без ручек (Gola), с кварцевой столешницей и скрытой LED-подсветкой.</p>
+            <div class="card-specs">
+              <span class="spec-pill">МДФ / ЛДСП Egger</span>
+              <span class="spec-pill">Blum · Hettich</span>
+              <span class="spec-pill">15–18 дней</span>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-block">
+                <span>От за погонный метр</span>
+                <strong>от 235 000 ₸</strong>
+              </div>
+              <button type="button" class="btn btn-dark btn-sm" data-open-3d="kitchen">В 3D-калькулятор →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="furniture-card reveal reveal-delay-1" data-cat="wardrobe">
+          <div class="card-media" data-lightbox data-cursor="ФОТО">
+            <img src="assets/images/cat-wardrobe.jpg" alt="Шкаф-купе и гардеробная ELO MEBEL" loading="lazy">
+            <span class="card-tag">Шкаф-купе</span>
+            <span class="card-3d-badge">◈ 3D</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Шкафы-купе и гардеробные</h3>
+            <p class="card-desc">Встроенные системы хранения до потолка: тонированное стекло бронза в тонком профиле, умное внутреннее наполнение и вертикальная подсветка.</p>
+            <div class="card-specs">
+              <span class="spec-pill">Стекло Бронза</span>
+              <span class="spec-pill">LED-датчик</span>
+              <span class="spec-pill">До потолка</span>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-block">
+                <span>Стоимость проекта</span>
+                <strong>от 290 000 ₸</strong>
+              </div>
+              <button type="button" class="btn btn-dark btn-sm" data-open-3d="wardrobe">В 3D-калькулятор →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="furniture-card reveal reveal-delay-2" data-cat="sofa">
+          <div class="card-media" data-lightbox data-cursor="ФОТО">
+            <img src="assets/images/cat-sofa.jpg" alt="Мягкий дизайнерский диван ELO MEBEL" loading="lazy">
+            <span class="card-tag">Мягкая мебель</span>
+            <span class="card-3d-badge">◈ 3D</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Дизайнерские диваны на заказ</h3>
+            <p class="card-desc">Модульные, угловые и прямые диваны в премиальном букле и велюре Anti-Claw. Индивидуальные размеры под вашу гостиную и надёжные механизмы.</p>
+            <div class="card-specs">
+              <span class="spec-pill">Букле / Велюр</span>
+              <span class="spec-pill">Memory Foam</span>
+              <span class="spec-pill">Тик-Так</span>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-block">
+                <span>Под ваши размеры</span>
+                <strong>от 350 000 ₸</strong>
+              </div>
+              <button type="button" class="btn btn-dark btn-sm" data-open-3d="sofa">В 3D-калькулятор →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="furniture-card reveal" data-cat="bed">
+          <div class="card-media" data-lightbox data-cursor="ФОТО">
+            <img src="assets/images/cat-bed.jpg" alt="Интерьерная кровать ELO MEBEL" loading="lazy">
+            <span class="card-tag">Спальня</span>
+            <span class="card-3d-badge">◈ 3D</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Интерьерные кровати</h3>
+            <p class="card-desc">Мягкие кровати с широким изголовьем, парящей подсветкой, подъёмным механизмом на газлифтах, коробом для белья и тумбами в едином стиле.</p>
+            <div class="card-specs">
+              <span class="spec-pill">Газлифт + короб</span>
+              <span class="spec-pill">Микрозамша</span>
+              <span class="spec-pill">LED-парение</span>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-block">
+                <span>С ортопедической базой</span>
+                <strong>от 320 000 ₸</strong>
+              </div>
+              <button type="button" class="btn btn-dark btn-sm" data-open-3d="bed">В 3D-калькулятор →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="furniture-card reveal reveal-delay-1" data-cat="vanity">
+          <div class="card-media" data-lightbox data-cursor="ФОТО">
+            <img src="assets/images/cat-vanity.jpg" alt="Туалетный столик с зеркалом ELO MEBEL" loading="lazy">
+            <span class="card-tag">Бьюти-зона</span>
+            <span class="card-3d-badge">◈ 3D</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Туалетные столики</h3>
+            <p class="card-desc">Рифлёные фасады МДФ и дуба, парящие и латунные опоры, зеркала с тёплой сенсорной LED-подсветкой и бархатные органайзеры для украшений.</p>
+            <div class="card-specs">
+              <span class="spec-pill">Рифлёный МДФ</span>
+              <span class="spec-pill">LED-зеркало</span>
+              <span class="spec-pill">Пуф в тон</span>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-block">
+                <span>Индивидуальный проект</span>
+                <strong>от 145 000 ₸</strong>
+              </div>
+              <button type="button" class="btn btn-dark btn-sm" data-open-3d="vanity">В 3D-калькулятор →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="furniture-card reveal reveal-delay-2" data-cat="tvzone">
+          <div class="card-media" data-lightbox data-cursor="ФОТО">
+            <img src="assets/images/cat-tvzone.jpg" alt="ТВ-зона и прихожая на заказ ELO MEBEL" loading="lazy">
+            <span class="card-tag">Гостиная / Прихожая</span>
+            <span class="card-3d-badge">◈ 3D</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">ТВ-зоны, прихожие и детские</h3>
+            <p class="card-desc">Парящие консоли, декоративные дубовые рейки со скрытой подсветкой, панели под мрамор, офисная и детская корпусная мебель под ключ.</p>
+            <div class="card-specs">
+              <span class="spec-pill">Рейки дуб</span>
+              <span class="spec-pill">Push-to-Open</span>
+              <span class="spec-pill">Кабель-канал</span>
+            </div>
+            <div class="card-footer">
+              <div class="card-price-block">
+                <span>Комплексное решение</span>
+                <strong>от 265 000 ₸</strong>
+              </div>
+              <button type="button" class="btn btn-dark btn-sm" data-open-3d="tvzone">В 3D-калькулятор →</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- INTERACTIVE DAY ⇄ EVENING ARCHITECTURAL LIGHTING SLIDER             -->
+  <!-- =================================================================== -->
+  <section class="section compare-section" id="lighting">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="eyebrow">Живой свет и атмосфера</div>
+          <h2 class="section-title">Потяните ползунок: <em>День ⇄ Вечер LED</em></h2>
+        </div>
+        <p class="section-subtitle">
+          Оцените, как продуманная скрытая тёплая LED-подсветка 3000K и матовые МДФ-фасады ELO MEBEL преображают интерьер в вечернее время.
+        </p>
+      </div>
+
+      <div class="compare-grid reveal">
+        <div class="compare-stage" id="compareStage" data-cursor="ТЯНИ">
+          <div class="compare-layer evening">
+            <img src="assets/images/hero-kitchen.jpg" alt="Вечернее LED-освещение кухни ELO MEBEL">
+          </div>
+          <div class="compare-layer day" id="compareDayLayer">
+            <img src="assets/images/hero-kitchen.jpg" alt="Дневное освещение кухни ELO MEBEL">
+          </div>
+          <span class="compare-badge left">☀ Дневной свет</span>
+          <span class="compare-badge right">☾ Вечер · LED 3000K</span>
+          <div class="compare-divider" id="compareDivider">
+            <div class="compare-knob">⇄</div>
+          </div>
+        </div>
+
+        <div class="compare-specs">
+          <div class="compare-point spotlight-card">
+            <h4>✦ Фрезерованный профиль LED</h4>
+            <p>Врезаем алюминиевый светорассеивающий профиль прямо в дно верхних модулей и боковины шкафов — никаких видимых диодов и проводов.</p>
+          </div>
+          <div class="compare-point spotlight-card">
+            <h4>✦ Сенсорное включение взмахом руки</h4>
+            <p>Бесконтактные датчики включения и диммирования яркости для кухни и автоматические датчики открытия дверей для гардеробных.</p>
+          </div>
+          <div class="compare-point spotlight-card">
+            <h4>✦ Антибликовые матовые фасады</h4>
+            <p>Поверхности Soft-Touch не оставляют отпечатков пальцев и мягко рассеивают свет как утром, так и при вечернем сценарии.</p>
+          </div>
+          <a href="#configurator" class="btn btn-gold magnetic" style="margin-top:6px;">
+            Протестировать LED-свет в 3D →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TACTILE MATERIALS & HARDWARE LAB                                    -->
+  <!-- =================================================================== -->
+  <section class="section section-espresso" id="materials">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="eyebrow">Библиотека материалов</div>
+          <h2 class="section-title">Премиальные фактуры и <em>европейская фурнитура</em></h2>
+        </div>
+        <p class="section-subtitle">
+          Работаем только с проверенными сертифицированными материалами — нажмите на любой образец, чтобы сразу примерить его в 3D-конфигураторе.
+        </p>
+      </div>
+
+      <div class="materials-grid">
+        <div class="mat-card spotlight-card reveal">
+          <div class="mat-top">
+            <div class="mat-swatch-tile" style="background:linear-gradient(135deg,#cfc5b7,#a59988);"></div>
+            <div>
+              <span class="mat-origin">Италия / Эмаль</span>
+              <h3>МДФ Эмаль Сатин</h3>
+            </div>
+          </div>
+          <p style="font-size:0.84rem;color:var(--text-muted-light);">6-слойное шелковисто-матовое покрытие с полной защитой торцов от влаги и пара. Более 200 оттенков NCS/RAL.</p>
+          <div class="mat-bars">
+            <div class="mat-bar-row"><span>Влагостойкость</span><div class="mat-track"><div class="mat-fill" style="width:96%"></div></div><span>96%</span></div>
+            <div class="mat-bar-row"><span>Износостойкость</span><div class="mat-track"><div class="mat-fill" style="width:94%"></div></div><span>94%</span></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-apply-material="kitchen:mdf_enamel:cashmere">Примерить в 3D →</button>
+        </div>
+
+        <div class="mat-card spotlight-card reveal reveal-delay-1">
+          <div class="mat-top">
+            <div class="mat-swatch-tile" style="background:linear-gradient(135deg,#c29c71,#7b5839);"></div>
+            <div>
+              <span class="mat-origin">Австрия · Класс E0.5</span>
+              <h3>ЛДСП Egger / Дуб</h3>
+            </div>
+          </div>
+          <p style="font-size:0.84rem;color:var(--text-muted-light);">Экологичные австрийские плиты с глубоким синхронным тиснением натурального дерева и кромкой PUR 2 мм.</p>
+          <div class="mat-bars">
+            <div class="mat-bar-row"><span>Экологичность</span><div class="mat-track"><div class="mat-fill" style="width:99%"></div></div><span>99%</span></div>
+            <div class="mat-bar-row"><span>Плотность плиты</span><div class="mat-track"><div class="mat-fill" style="width:92%"></div></div><span>92%</span></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-apply-material="tvzone:mdf_slats:oak">Примерить в 3D →</button>
+        </div>
+
+        <div class="mat-card spotlight-card reveal reveal-delay-2">
+          <div class="mat-top">
+            <div class="mat-swatch-tile" style="background:linear-gradient(135deg,#f0ebe2,#cfc7ba);"></div>
+            <div>
+              <span class="mat-origin">93% натуральный кварц</span>
+              <h3>Кварцевый агломерат</h3>
+            </div>
+          </div>
+          <p style="font-size:0.84rem;color:var(--text-muted-light);">Монолитные столешницы и острова, устойчивые к ножам, горячей посуде, кофе и вину на десятилетия вперёд.</p>
+          <div class="mat-bars">
+            <div class="mat-bar-row"><span>Термостойкость</span><div class="mat-track"><div class="mat-fill" style="width:98%"></div></div><span>98%</span></div>
+            <div class="mat-bar-row"><span>Твёрдость</span><div class="mat-track"><div class="mat-fill" style="width:100%"></div></div><span>100%</span></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-apply-material="kitchen:veneer:walnut">Примерить в 3D →</button>
+        </div>
+
+        <div class="mat-card spotlight-card reveal">
+          <div class="mat-top">
+            <div class="mat-swatch-tile" style="background:linear-gradient(135deg,#614f3d,#27211c);"></div>
+            <div>
+              <span class="mat-origin">Закалённое 4 мм</span>
+              <h3>Стекло Бронза + Профиль</h3>
+            </div>
+          </div>
+          <p style="font-size:0.84rem;color:var(--text-muted-light);">Ультратонкий чёрный или шампань-алюминиевый профиль с тонированным стеклом для элитных гардеробных и витрин.</p>
+          <div class="mat-bars">
+            <div class="mat-bar-row"><span>Безопасность</span><div class="mat-track"><div class="mat-fill" style="width:97%"></div></div><span>97%</span></div>
+            <div class="mat-bar-row"><span>Плавность хода</span><div class="mat-track"><div class="mat-fill" style="width:96%"></div></div><span>96%</span></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-apply-material="wardrobe:glass_bronze:graphite">Примерить в 3D →</button>
+        </div>
+
+        <div class="mat-card spotlight-card reveal reveal-delay-1">
+          <div class="mat-top">
+            <div class="mat-swatch-tile" style="background:linear-gradient(135deg,#ebe5da,#cfc6b8);"></div>
+            <div>
+              <span class="mat-origin">Бельгия · 100 000 циклов</span>
+              <h3>Букле и Велюр Anti-Claw</h3>
+            </div>
+          </div>
+          <p style="font-size:0.84rem;color:var(--text-muted-light);">Тактильные мебельные ткани с водоотталкивающей пропиткой EasyClean и защитой от когтей домашних животных.</p>
+          <div class="mat-bars">
+            <div class="mat-bar-row"><span>Anti-Claw</span><div class="mat-track"><div class="mat-fill" style="width:95%"></div></div><span>95%</span></div>
+            <div class="mat-bar-row"><span>Лёгкая чистка</span><div class="mat-track"><div class="mat-fill" style="width:96%"></div></div><span>96%</span></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-apply-material="sofa:boucle:ivory">Примерить в 3D →</button>
+        </div>
+
+        <div class="mat-card spotlight-card reveal reveal-delay-2">
+          <div class="mat-top">
+            <div class="mat-swatch-tile" style="background:linear-gradient(135deg,#e2c287,#8c6c39);"></div>
+            <div>
+              <span class="mat-origin">Австрия · 200 000 циклов</span>
+              <h3>Фурнитура Blum / Hettich</h3>
+            </div>
+          </div>
+          <p style="font-size:0.84rem;color:var(--text-muted-light);">Бесшумные доводчики Soft-Close, подъёмники Aventos и системы Tip-On с расчётным ресурсом более 20 лет службы.</p>
+          <div class="mat-bars">
+            <div class="mat-bar-row"><span>Нагрузка ящика</span><div class="mat-track"><div class="mat-fill" style="width:98%"></div></div><span>70 кг</span></div>
+            <div class="mat-bar-row"><span>Ресурс работы</span><div class="mat-track"><div class="mat-fill" style="width:100%"></div></div><span>20+ л</span></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-apply-material="kitchen:mdf_enamel:espresso">Примерить в 3D →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- LIVE 3D CONFIGURATOR & MULTI-ROOM COST CALCULATOR                   -->
+  <!-- =================================================================== -->
+  <section class="section studio-section" id="configurator">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="eyebrow">Интерактивное 3D Ателье</div>
+          <h2 class="section-title">3D-Конфигуратор и <em>Калькулятор</em></h2>
+        </div>
+        <p class="section-subtitle">
+          Соберите один предмет или добавьте несколько комнат в общую смету квартиры — при сумме свыше <strong>3 000 000 ₸</strong> скидка 5% активируется автоматически!
+        </p>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="studio-category-tabs reveal" role="tablist">
+        <button type="button" class="cat-tab active" data-cat="kitchen">🍽 Кухня</button>
+        <button type="button" class="cat-tab" data-cat="wardrobe">🚪 Шкаф-купе</button>
+        <button type="button" class="cat-tab" data-cat="sofa">🛋 Диван</button>
+        <button type="button" class="cat-tab" data-cat="bed">🛏 Кровать</button>
+        <button type="button" class="cat-tab" data-cat="vanity">🪞 Туалетный столик</button>
+        <button type="button" class="cat-tab" data-cat="tvzone">📺 ТВ-зона / Прихожая</button>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Sticky 3D Viewport -->
+        <div class="viewport-panel">
+          <div class="viewport-topbar">
+            <div class="viewport-title">
+              <span class="pulse-dot"></span>
+              <span>3D-Модель в реальном времени</span>
+            </div>
+            <div class="viewport-cams">
+              <button type="button" class="cam-btn active" data-cam="iso">Изометрия</button>
+              <button type="button" class="cam-btn" data-cam="front">Фронт</button>
+              <button type="button" class="cam-btn" data-cam="side">Ракурс</button>
+              <button type="button" class="cam-btn" data-cam="top">Сверху</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage" data-cursor="3D">
+            <canvas id="studio3dCanvas"></canvas>
+            <div class="stage-hud-dims">
+              <div class="hud-tag"><b id="hudCategory">Кухонный гарнитур</b></div>
+              <div class="hud-tag" id="hudDims">3.4 м × 2.5 м</div>
+            </div>
+          </div>
+
+          <!-- 3D Animation Controls -->
+          <div class="stage-controls-bar">
+            <button type="button" class="fx-toggle" id="toggleDoors">
+              <span>⇄</span> Открыть фасады
+            </button>
+            <button type="button" class="fx-toggle" id="toggleExplode">
+              <span>❖</span> 3D Присадка
+            </button>
+            <button type="button" class="fx-toggle active" id="toggleLed">
+              <span>✦</span> LED-свет
+            </button>
+            <button type="button" class="fx-toggle active" id="toggleRotate">
+              <span>↻</span> Авто 360°
+            </button>
+          </div>
+
+          <div class="studio-extra-toggles">
+            <button type="button" class="fx-toggle" id="toggleNight">
+              <span>☾</span> Вечерний свет (LED)
+            </button>
+            <button type="button" class="fx-toggle active" id="toggleRoom">
+              <span>⌂</span> Стены комнаты
+            </button>
+          </div>
+
+          <!-- Color & Texture Swatches -->
+          <div class="swatch-row">
+            <div class="swatch-label">
+              Оттенок: <strong id="activeFinishName">Кашемир матовый</strong>
+            </div>
+            <div class="swatches" id="finishSwatches"></div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Calculator Controls & Price Receipt -->
+        <div class="calc-panel">
+          <div id="calcDynamicControls"></div>
+
+          <!-- Price Summary Card -->
+          <div class="price-card">
+            <div class="discount-meter">
+              <div class="discount-meter-top">
+                <span id="discountMeterText">До скидки 5% (от 3 млн ₸): <b>—</b></span>
+                <b id="discountMeterPct">0%</b>
+              </div>
+              <div class="discount-bar">
+                <div class="discount-bar-fill" id="discountBarFill"></div>
+              </div>
+            </div>
+
+            <div class="price-main-row">
+              <div>
+                <div class="price-label">Ориентировочная стоимость под ключ</div>
+                <div>
+                  <span class="price-total" id="calcTotal">0 ₸</span>
+                  <span class="price-old" id="calcOldPrice" style="display:none;"></span>
+                </div>
+              </div>
+              <span class="price-leadtime" id="calcLeadTime">Срок: 15–18 дней</span>
+            </div>
+
+            <div class="installment-strip">
+              <div class="bank-pill">
+                <span><i class="bank-dot kaspi"></i> Kaspi Рассрочка 0-0-12</span>
+                <strong id="kaspiMonthly">— / мес</strong>
+              </div>
+              <div class="bank-pill">
+                <span><i class="bank-dot jusan"></i> Jusan / Kaspi 0-0-24</span>
+                <strong id="jusanMonthly">— / мес</strong>
+              </div>
+            </div>
+
+            <div class="price-breakdown" id="priceBreakdown"></div>
+
+            <!-- Add to Multi-Room Project Button -->
+            <button type="button" class="btn btn-gold magnetic" id="addToProjectBtn" style="width:100%;">
+              + Добавить в общую смету квартиры (для скидки 5%)
+            </button>
+
+            <div class="calc-actions">
+              <a href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" id="calcWhatsAppBtn">
+                Отправить расчёт в WhatsApp →
+              </a>
+              <button type="button" class="btn btn-outline" id="copySpecBtn" title="Скопировать расчёт">
+                Копировать
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi-Room Whole-Apartment Project Basket -->
+      <div class="project-basket" id="projectBasket">
+        <div class="basket-header">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">Смета всей квартиры под ключ</div>
+            <h3 style="font-family:var(--font-display);font-size:1.9rem;">Ваш комплексный проект (<span id="basketCount">0</span>)</h3>
+          </div>
+          <button type="button" class="cam-btn" id="clearBasketBtn">Очистить список</button>
+        </div>
+        <div class="basket-items" id="basketItems"></div>
+        <div class="basket-footer">
+          <div>
+            <span id="basketDiscountBadge" style="display:block;font-size:0.8rem;color:var(--gold-light);margin-bottom:4px;"></span>
+            <strong id="basketTotal" style="font-family:var(--font-display);font-size:2.2rem;color:var(--text-light);">0 ₸</strong>
+            <span id="basketMonthly" style="margin-left:12px;font-size:0.84rem;color:var(--text-muted-light);"></span>
+          </div>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-whatsapp magnetic" id="basketWhatsAppBtn">
+            Отправить весь проект в WhatsApp →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 5-STEP TURNKEY PRODUCTION PROCESS                                   -->
+  <!-- =================================================================== -->
+  <section class="section section-espresso" id="process">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="eyebrow">Производство под ключ</div>
+          <h2 class="section-title">От идеи до <em>чистого монтажа</em> за 5 шагов</h2>
+        </div>
+        <p class="section-subtitle">
+          Берём на себя весь цикл работ в Алматы — без лишних хлопот, срывов сроков и «подгонок на месте».
+        </p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-card spotlight-card reveal">
+          <div class="process-num">01</div>
+          <h3>Бесплатный замер</h3>
+          <p>Мастер приезжает с образцами ЛДСП, МДФ, тканей и камня, снимает лазерные размеры помещения до миллиметра.</p>
+        </div>
+        <div class="process-card spotlight-card reveal reveal-delay-1">
+          <div class="process-num">02</div>
+          <h3>3D-дизайн проекта</h3>
+          <p>Разрабатываем детальный 3D-проект, чтобы вы заранее увидели свою будущую кухню или шкаф прямо в интерьере.</p>
+        </div>
+        <div class="process-card spotlight-card reveal reveal-delay-2">
+          <div class="process-num">03</div>
+          <h3>Производство 15–18 дней</h3>
+          <p>Раскрой и кромление на современном оборудовании из проверенных европейских плит, эмали и шпона.</p>
+        </div>
+        <div class="process-card spotlight-card reveal reveal-delay-3">
+          <div class="process-num">04</div>
+          <h3>Станочная присадка</h3>
+          <p>Все детали проходят точную сверловку на станках ЧПУ под конфирматы, эксцентрики и шканты — минимум ошибок.</p>
+        </div>
+        <div class="process-card spotlight-card reveal">
+          <div class="process-num">05</div>
+          <h3>Чистый монтаж и гарантия</h3>
+          <p>Быстрая сборка как конструктор без пыли и подгонок, регулировка доводчиков и официальная гарантия качества.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- B2B CNC DRILLING SERVICE                                            -->
+  <!-- =================================================================== -->
+  <section class="section" id="b2b">
+    <div class="container b2b-grid">
+      <div class="b2b-visual reveal">
+        <img src="assets/images/workshop-cnc.jpg" alt="Профессиональная присадка деталей ЧПУ Алматы ELO MEBEL" loading="lazy">
+        <div class="b2b-overlay-stat">
+          <div>
+            <strong>±0.1 мм</strong>
+            <span>точность сверловки</span>
+          </div>
+          <div>
+            <strong>ЛДСП · МДФ</strong>
+            <span>любая сложность</span>
+          </div>
+          <div>
+            <strong>Срочный заказ</strong>
+            <span>Алматы и область</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+        <div class="eyebrow">Для мебельных цехов и мастеров</div>
+        <h2 class="section-title">Профессиональная <em>присадка деталей</em> на станках</h2>
+        <p style="color:var(--text-muted-light);margin-top:16px;">
+          Сэкономьте время на производстве — доверьте сверловку профессионалам. Выполняем точную присадку по вашим чертежам и схемам для кухонь, шкафов и гардеробных без брака.
+        </p>
+
+        <div class="b2b-features">
+          <div class="b2b-feat spotlight-card"><span class="check">✓</span><span>Точная сверловка под конфирматы, эксцентрики и шканты</span></div>
+          <div class="b2b-feat spotlight-card"><span class="check">✓</span><span>Работа по вашим чертежам, картам раскроя и Базис-Мебельщик</span></div>
+          <div class="b2b-feat spotlight-card"><span class="check">✓</span><span>Идеальная геометрия — сборка на объекте в 2× быстрее</span></div>
+          <div class="b2b-feat spotlight-card"><span class="check">✓</span><span>Доступные цены, короткие сроки и опция срочного заказа</span></div>
+        </div>
+
+        <div class="b2b-mini-calc">
+          <div class="calc-label-row">
+            <span>Калькулятор присадки (количество листов)</span>
+            <output id="b2bSheetsOut">8 лист.</output>
+          </div>
+          <input type="range" class="range-slider" id="b2bSheetsSlider" min="1" max="50" step="1" value="8" style="margin-top:10px;">
+          <div class="b2b-mini-calc-row">
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;cursor:pointer;">
+              <input type="checkbox" id="b2bUrgentCheck" style="accent-color:var(--gold);width:16px;height:16px;">
+              <span>Срочный заказ (в течение 24 ч)</span>
+            </label>
+            <div style="text-align:right;">
+              <span style="display:block;font-size:0.72rem;color:var(--text-muted-light);">Ориентировочно</span>
+              <strong id="b2bPriceOut" style="font-size:1.3rem;color:var(--gold-light);">44 000 ₸</strong>
+            </div>
+          </div>
+        </div>
+
+        <a href="#" target="_blank" rel="noopener" class="btn btn-gold magnetic" id="b2bWhatsAppBtn">
+          Отправить чертежи на присадку →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- ALMATY CLIENT REVIEWS                                               -->
+  <!-- =================================================================== -->
+  <section class="section section-espresso" id="reviews">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="eyebrow">Отзывы клиентов · Алматы</div>
+          <h2 class="section-title">Доверие <em>13 944+</em> подписчиков</h2>
+        </div>
+        <p class="section-subtitle">
+          Реальные впечатления заказчиков, которые обставили квартиры и дома вместе с ELO MEBEL.
+        </p>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card spotlight-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Заказывали угловую кухню с фасадами МДФ-эмаль и встроенный шкаф-купе в прихожую. Сделали подробный 3D-проект, всё совпало до миллиметра. Собрали за один день чисто и аккуратно, плюс получили скидку 5% на общий заказ!»</p>
+          <div class="review-author">
+            <div>
+              <strong>Айгерим Н.</strong>
+              <span>ЖК Rams City · Алматы</span>
+            </div>
+            <span class="review-tag">Кухня + Шкаф</span>
+          </div>
+        </article>
+
+        <article class="review-card spotlight-card reveal reveal-delay-1">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Очень порадовал срок — ровно за 16 дней установили всю гардеробную с тонированным стеклом бронза и тёплой подсветкой. Оформили через Kaspi рассрочку без лишней беготни. Выглядит как в журнале!»</p>
+          <div class="review-author">
+            <div>
+              <strong>Данияр К.</strong>
+              <span>ЖК Esentai City · Алматы</span>
+            </div>
+            <span class="review-tag">Гардеробная</span>
+          </div>
+        </article>
+
+        <article class="review-card spotlight-card reveal reveal-delay-2">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Как мебельный мастер регулярно сдаю детали на присадку ЧПУ в ELO MEBEL. Ни одного скола, отверстия под эксцентрики идеальные — на объекте кухня собирается в два раза быстрее. Рекомендую коллегам!»</p>
+          <div class="review-author">
+            <div>
+              <strong>Ерлан М.</strong>
+              <span>Партнёр B2B · Алматы</span>
+            </div>
+            <span class="review-tag">Присадка ЧПУ</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- INSTALLMENT & VIP 5% OFFER BANNER                                   -->
+  <!-- =================================================================== -->
+  <section class="section" id="offerSection">
+    <div class="container">
+      <div class="offer-banner spotlight-card reveal">
+        <div>
+          <div class="eyebrow">Выгодные условия оплаты</div>
+          <h2 class="section-title">Рассрочка без переплат и <em>скидка 5%</em></h2>
+          <p style="color:var(--text-muted-light);margin-top:14px;max-width:560px;">
+            Заказывайте мебель всей квартиры комплексно — при заказе свыше <strong>3 000 000 ₸</strong> вы автоматически получаете подарочную <strong>скидку 5%</strong> (от 150 000 ₸ выгоды), а также можете оформить удобную рассрочку через ведущие банки Казахстана.
+          </p>
+          <div class="bank-badges">
+            <div class="bank-badge-lg"><span class="bank-dot kaspi"></span> Kaspi Bank · 0-0-12 / 0-0-24</div>
+            <div class="bank-badge-lg"><span class="bank-dot jusan"></span> Jusan Bank · Рассрочка</div>
+            <div class="bank-badge-lg">🎁 −5% от 3 млн ₸</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <button type="button" class="btn btn-gold magnetic" style="width:100%;padding:16px 24px;" data-open-modal>
+            Записаться на бесплатный замер
+          </button>
+          <a href="https://wa.me/77762010051?text=%D0%9C%D0%95%D0%91%D0%95%D0%9B%D0%AC%20%E2%80%94%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82%20%D0%B8%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D1%80%D0%B0%D1%81%D1%81%D1%80%D0%BE%D1%87%D0%BA%D0%B5!" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;padding:15px 24px;">
+            Написать слово «МЕБЕЛЬ» в WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- FAQ SECTION                                                         -->
+  <!-- =================================================================== -->
+  <section class="section section-ivory" id="faq">
+    <div class="container">
+      <div class="section-header reveal" style="justify-content:center;text-align:center;">
+        <div>
+          <div class="eyebrow" style="justify-content:center;">Частые вопросы</div>
+          <h2 class="section-title">Всё о заказе в <em>ELO MEBEL</em></h2>
+        </div>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Сколько времени занимает изготовление мебели на заказ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Стандартный срок изготовления составляет <strong>15–18 календарных дней</strong> с момента утверждения 3D-проекта и замера. Благодаря собственной станочной присадке сборка у вас дома проходит быстро и чисто.
+          </div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Как работает рассрочка через Kaspi Bank и Jusan Bank?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Мы оформляем рассрочку через <strong>Kaspi Bank</strong> и <strong>Jusan Bank</strong> (в том числе удалённо после согласования 3D-проекта и сметы). Вы можете ориентировочно посчитать ежемесячный платёж прямо в нашем 3D-калькуляторе выше.
+          </div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Сколько стоит замер и разработка 3D-проекта?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Выезд замерщика по Алматы, демонстрация каталогов материалов и предварительный 3D-проект для наших клиентов проводятся <strong>бесплатно</strong>.
+          </div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Как получить скидку 5% на заказ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            При заказе мебели на сумму свыше <strong>3 000 000 ₸</strong> (например, кухня + шкаф-купе + спальня под ключ) вы автоматически получаете скидку 5%. Добавьте несколько комнат в «Смету квартиры» в 3D-калькуляторе, чтобы увидеть вашу выгоду!
+          </div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Можно ли заказать отдельно присадку деталей ЧПУ для своего цеха?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Да! Мы выполняем профессиональную присадку деталей из ЛДСП и МДФ для мебельщиков Алматы и Алматинской области по вашим чертежам (под конфирматы, эксцентрики, шканты). Возможен срочный заказ.
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- FOOTER                                                              -->
+  <!-- =================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="logo" style="margin-bottom:16px;">
+            <div class="logo-mark">E</div>
+            <div class="logo-text">
+              <span class="logo-name">ELO MEBEL</span>
+              <span class="logo-sub">@elo_mebel.kz</span>
+            </div>
+          </a>
+          <p style="font-size:0.88rem;color:var(--text-muted-light);max-width:300px;">
+            Корпусная и мягкая мебель на заказ в Алматы под ключ. Точная присадка, 3D-дизайн, срок 15–18 дней, рассрочка Kaspi / Jusan Bank.
+          </p>
+        </div>
+
+        <div>
+          <h4>Категории мебели</h4>
+          <ul>
+            <li><a href="#configurator" data-open-3d="kitchen">Кухни на заказ</a></li>
+            <li><a href="#configurator" data-open-3d="wardrobe">Шкафы-купе и гардеробные</a></li>
+            <li><a href="#configurator" data-open-3d="sofa">Мягкие диваны</a></li>
+            <li><a href="#configurator" data-open-3d="bed">Интерьерные кровати</a></li>
+            <li><a href="#configurator" data-open-3d="vanity">Туалетные столики</a></li>
+            <li><a href="#configurator" data-open-3d="tvzone">ТВ-зоны и прихожие</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Услуги</h4>
+          <ul>
+            <li><a href="#configurator">Онлайн 3D-калькулятор</a></li>
+            <li><a href="#lighting">Свет и материалы</a></li>
+            <li><a href="#b2b">Присадка деталей B2B</a></li>
+            <li><a href="#offerSection">Рассрочка Kaspi / Jusan</a></li>
+            <li><a href="#reviews">Отзывы клиентов</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Контакты · Алматы</h4>
+          <ul>
+            <li><a href="https://wa.me/77762010051" target="_blank" rel="noopener">WhatsApp: +7 (776) 201-00-51</a></li>
+            <li><a href="https://www.instagram.com/elo_mebel.kz/" target="_blank" rel="noopener">Instagram: @elo_mebel.kz</a></li>
+            <li style="color:var(--text-muted-light);font-size:0.88rem;">г. Алматы и Алматинская область</li>
+            <li style="color:var(--gold-light);font-size:0.85rem;">Ежедневно · 09:00 – 21:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ELO MEBEL (@elo_mebel.kz). Все права защищены.</span>
+        <span>Сделано с архитектурной точностью для Алматы</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Editorial Fullscreen Lightbox Modal -->
+  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+    <div class="lightbox-card">
+      <button type="button" class="modal-close" id="closeLightboxBtn" aria-label="Закрыть" style="z-index:5;">✕</button>
+      <div class="lightbox-media">
+        <img id="lbImage" src="" alt="Мебель ELO MEBEL">
+      </div>
+      <div class="lightbox-info">
+        <div>
+          <span class="stage-pill" id="lbTag" style="margin-bottom:14px;">@elo_mebel.kz</span>
+          <h3 id="lbTitle" style="font-family:var(--font-display);font-size:2rem;line-height:1.1;margin-bottom:12px;"></h3>
+          <p id="lbDesc" style="font-size:0.9rem;color:var(--text-muted-light);margin-bottom:16px;"></p>
+          <div id="lbSpecs" class="card-specs"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-size:0.78rem;color:var(--text-muted-light);">Ориентировочная цена</div>
+          <strong id="lbPrice" style="font-family:var(--font-display);font-size:2rem;color:var(--gold-light);line-height:1;"></strong>
+          <button type="button" class="btn btn-gold" id="lbOpen3dBtn" style="margin-top:8px;">
+            Настроить в 3D-калькуляторе →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Free Measurement Modal -->
+  <div class="modal-backdrop" id="measureModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть">✕</button>
+      <div class="eyebrow" style="margin-bottom:8px;">Бесплатный выезд по Алматы</div>
+      <h3 id="modalTitle" style="font-family:var(--font-display);font-size:2rem;margin-bottom:10px;">Запись на замер и 3D-проект</h3>
+      <p style="font-size:0.86rem;color:var(--text-muted-light);margin-bottom:20px;">
+        Оставьте контакты — мастер привезёт образцы материалов и подготовит точный расчёт.
+      </p>
+      <form id="measureForm">
+        <div class="form-field">
+          <label for="mName">Ваше имя</label>
+          <input type="text" id="mName" required placeholder="Например, Алия">
+        </div>
+        <div class="form-field">
+          <label for="mPhone">Номер телефона / WhatsApp</label>
+          <input type="tel" id="mPhone" required placeholder="+7 (7__) ___-__-__">
+        </div>
+        <div class="form-field">
+          <label for="mCategory">Что планируете заказать?</label>
+          <select id="mCategory">
+            <option>Кухонный гарнитур</option>
+            <option>Шкаф-купе / Гардеробная</option>
+            <option>Диван на заказ</option>
+            <option>Интерьерная кровать</option>
+            <option>Туалетный столик</option>
+            <option>ТВ-зона / Прихожая</option>
+            <option>Комплексная меблировка квартиры (скидка 5%)</option>
+            <option>Присадка деталей для мебельщиков (B2B)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="mAddress">Район или ЖК в Алматы (необязательно)</label>
+          <input type="text" id="mAddress" placeholder="Например, Бостандыкский р-н / ЖК Esentai">
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;margin-top:6px;">
+          Подтвердить в WhatsApp →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Quick Action Dock -->
+  <div class="floating-dock">
+    <a href="https://www.instagram.com/elo_mebel.kz/" target="_blank" rel="noopener" class="dock-btn" title="Instagram @elo_mebel.kz" aria-label="Instagram">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <a href="https://wa.me/77762010051?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B5%D0%B1%D0%B5%D0%BB%D1%8C!" target="_blank" rel="noopener" class="dock-btn wa" title="Написать в WhatsApp" aria-label="WhatsApp">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.24-6.2-3.51-8.42zM12.06 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.89 9.89 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+    </a>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="engine3d.js"></script>
+  <script src="calculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
