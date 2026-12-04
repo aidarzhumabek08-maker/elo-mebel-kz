@@ -64,14 +64,14 @@ html {
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
 body {
   background: var(--bg-obsidian);
   color: var(--text-light);
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
+  width: 100%;
 }
 
 /* Subtle architectural grain overlay */
@@ -696,8 +696,10 @@ a {
 }
 
 .hero-3d-canvas-wrap canvas {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
   display: block;
 }
 
@@ -1218,14 +1220,14 @@ a {
 
 .studio-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 28px;
   align-items: start;
 }
 
 @media (max-width: 1080px) {
   .studio-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1233,6 +1235,10 @@ a {
 .viewport-panel {
   position: sticky;
   top: 96px;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-gold);
   background: linear-gradient(160deg, #1a1714 0%, #0f0d0c 100%);
@@ -1307,8 +1313,10 @@ a {
 }
 
 .canvas-stage canvas {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
   display: block;
 }
 
@@ -2966,8 +2974,10 @@ body.site-ready .hero-stagger.d5 { transition-delay: 0.32s; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
 
@@ -3553,5 +3563,106 @@ body.nav-open .floating-dock {
   .hero-3d-switcher {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* ==========================================================================
+   V4.0 BULLETPROOF IPHONE & GRID OVERFLOW LOCK (ZERO RIGHT-EDGE CLIPPING!)
+   ========================================================================== */
+.hero-grid,
+.compare-grid,
+.b2b-grid,
+.studio-grid,
+.offer-banner {
+  min-width: 0;
+}
+
+.hero-grid > *,
+.compare-grid > *,
+.b2b-grid > *,
+.studio-grid > *,
+.calc-panel,
+.viewport-panel,
+.hero-3d-stage,
+.price-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.stage-controls-bar,
+.studio-extra-toggles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.studio-extra-toggles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 600px) {
+  .stage-controls-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fx-toggle {
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cam-btn {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* Flush opaque top header on mobile/iOS Safari (no peeking above Dynamic Island!) */
+@media (max-width: 1024px) {
+  .header {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding-top: max(12px, env(safe-area-inset-top));
+    background: rgba(13, 12, 11, 0.94);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compare-grid,
+  .b2b-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .viewport-panel,
+  .calc-panel {
+    padding: 14px 12px;
+  }
+
+  .fx-toggle {
+    font-size: 0.72rem;
+    padding: 10px 6px;
+    gap: 5px;
+  }
+
+  .cam-btn {
+    font-size: 0.69rem;
+    padding: 7px 3px;
+  }
+
+  .stage-hud-dims {
+    right: 52px;
+  }
+
+  .hud-tag {
+    font-size: 0.66rem;
+    padding: 4px 8px;
   }
 }
