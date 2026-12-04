@@ -113,20 +113,36 @@
         const docH = document.documentElement.scrollHeight - window.innerHeight;
         scrollProgress.style.width = docH > 0 ? `${(y / docH) * 100}%` : '0%';
       }
-      if (heroBg && y < window.innerHeight * 1.2 && !reducedMotion) {
+      if (heroBg && isFinePointer && y < window.innerHeight * 1.2 && !reducedMotion) {
         heroBg.style.transform = `translate3d(0, ${(y * 0.16).toFixed(1)}px, 0) scale(1.08)`;
       }
       scrollTicking = false;
     });
   }, { passive: true });
 
-  // Mobile Menu
+  // Mobile & Tablet Menu (animated burger + click outside + auto-close on CTA)
   const burger = document.getElementById('burgerBtn');
   const mainNav = document.getElementById('mainNav');
+  function closeMobileNav() {
+    mainNav?.classList.remove('open');
+    burger?.classList.remove('open');
+    document.body.classList.remove('nav-open');
+  }
   if (burger && mainNav) {
-    burger.addEventListener('click', () => mainNav.classList.toggle('open'));
-    mainNav.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => mainNav.classList.remove('open'));
+    burger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !mainNav.classList.contains('open');
+      mainNav.classList.toggle('open', willOpen);
+      burger.classList.toggle('open', willOpen);
+      document.body.classList.toggle('nav-open', willOpen);
+    });
+    mainNav.querySelectorAll('a, button').forEach((el) => {
+      el.addEventListener('click', closeMobileNav);
+    });
+    document.addEventListener('click', (e) => {
+      if (mainNav.classList.contains('open') && !mainNav.contains(e.target) && !burger.contains(e.target)) {
+        closeMobileNav();
+      }
     });
   }
 
@@ -214,7 +230,8 @@
   // =========================================================================
   function initHeroParticles() {
     const canvas = document.getElementById('heroParticles');
-    if (!canvas || reducedMotion) return;
+    // Skip ambient dust canvas on touch/mobile/tablet devices for locked 60fps scrolling
+    if (!canvas || reducedMotion || !isFinePointer) return;
     const ctx = canvas.getContext('2d');
     let w = 0, h = 0, visible = true, raf = null;
     const particles = [];
@@ -343,15 +360,41 @@
     }
 
     stage.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
       dragging = true;
       stage.setPointerCapture(e.pointerId);
       updateFromClientX(e.clientX);
     });
     stage.addEventListener('pointermove', (e) => {
-      if (dragging) updateFromClientX(e.clientX);
+      if (e.pointerType !== 'touch' && dragging) updateFromClientX(e.clientX);
     });
-    stage.addEventListener('pointerup', () => { dragging = false; });
-    stage.addEventListener('pointercancel', () => { dragging = false; });
+    stage.addEventListener('pointerup', (e) => { if (e.pointerType !== 'touch') dragging = false; });
+    stage.addEventListener('pointercancel', (e) => { if (e.pointerType !== 'touch') dragging = false; });
+
+    // Dedicated Mobile/Tablet Touch Handler for Compare Slider (silky smooth horizontal lock!)
+    let tMode = 'none', tStartX = 0, tStartY = 0;
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      tMode = 'undecided';
+      tStartX = e.touches[0].clientX;
+      tStartY = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchmove', (e) => {
+      if (e.touches.length !== 1) return;
+      const cx = e.touches[0].clientX, cy = e.touches[0].clientY;
+      if (tMode === 'undecided') {
+        const ax = Math.abs(cx - tStartX), ay = Math.abs(cy - tStartY);
+        if (ax + ay < 6) return;
+        tMode = ax >= ay * 0.8 ? 'slide' : 'scroll';
+        dragging = tMode === 'slide';
+      }
+      if (tMode === 'slide') {
+        e.preventDefault();
+        updateFromClientX(cx);
+      }
+    }, { passive: false });
+    stage.addEventListener('touchend', () => { tMode = 'none'; dragging = false; }, { passive: true });
+    stage.addEventListener('touchcancel', () => { tMode = 'none'; dragging = false; }, { passive: true });
 
     // Gentle intro sweep once visible so users see it's interactive
     let demoDone = false;
@@ -423,13 +466,20 @@
       document.getElementById('lbPrice').textContent = card.querySelector('.card-price-block strong')?.textContent || '';
       document.getElementById('lbSpecs').innerHTML = card.querySelector('.card-specs')?.innerHTML || '';
       lightbox.classList.add('open');
+      document.body.classList.add('modal-open');
     });
   });
 
-  document.getElementById('closeLightboxBtn')?.addEventListener('click', () => lightbox?.classList.remove('open'));
-  lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
-  document.getElementById('lbOpen3dBtn')?.addEventListener('click', () => {
+  function closeLightbox() {
     lightbox?.classList.remove('open');
+    if (!document.getElementById('measureModal')?.classList.contains('open')) {
+      document.body.classList.remove('modal-open');
+    }
+  }
+  document.getElementById('closeLightboxBtn')?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.getElementById('lbOpen3dBtn')?.addEventListener('click', () => {
+    closeLightbox();
     loadCategoryDefaults(lbCurrentCat);
     document.getElementById('configurator')?.scrollIntoView({ behavior: 'smooth' });
     showToast(`Загружена 3D-модель: ${CALC.CATEGORIES[lbCurrentCat].name}`);
@@ -835,6 +885,9 @@
     bindToggle('toggleNight', 'nightMode');
     bindToggle('toggleRoom', 'roomMode');
 
+    document.getElementById('zoomInBtn')?.addEventListener('click', () => studio3d.adjustZoom(0.14));
+    document.getElementById('zoomOutBtn')?.addEventListener('click', () => studio3d.adjustZoom(-0.14));
+
     loadCategoryDefaults('kitchen');
   }
 
@@ -974,16 +1027,23 @@
   });
 
   const modal = document.getElementById('measureModal');
+  function setModalOpen(el, open) {
+    if (!el) return;
+    el.classList.toggle('open', open);
+    const anyOpen = modal?.classList.contains('open') || lightbox?.classList.contains('open');
+    document.body.classList.toggle('modal-open', !!anyOpen);
+  }
   document.querySelectorAll('[data-open-modal]').forEach((btn) => {
-    btn.addEventListener('click', () => modal?.classList.add('open'));
+    btn.addEventListener('click', () => setModalOpen(modal, true));
   });
-  document.getElementById('closeModalBtn')?.addEventListener('click', () => modal?.classList.remove('open'));
-  modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+  document.getElementById('closeModalBtn')?.addEventListener('click', () => setModalOpen(modal, false));
+  modal?.addEventListener('click', (e) => { if (e.target === modal) setModalOpen(modal, false); });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      modal?.classList.remove('open');
-      lightbox?.classList.remove('open');
+      setModalOpen(modal, false);
+      setModalOpen(lightbox, false);
+      closeMobileNav();
     }
   });
 
@@ -1002,7 +1062,7 @@
       address ? `• Район / ЖК: ${address}` : null
     ].filter(Boolean).join('\n');
 
-    modal.classList.remove('open');
+    setModalOpen(modal, false);
     showToast('Заявка сформирована! Открываем WhatsApp...');
     window.open(`https://wa.me/${CALC.WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });

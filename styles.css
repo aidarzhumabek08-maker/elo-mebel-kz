@@ -3267,3 +3267,291 @@ body.site-ready .hero-stagger.d5 { transition-delay: 0.32s; }
 
 .mobile-nav-cta { display: none; width: 100%; margin-top: 6px; }
 @media (max-width: 640px) { .mobile-nav-cta { display: inline-flex; } }
+
+
+/* ==========================================================================
+   V3.0 ZERO-LAG MOBILE & TABLET PERFORMANCE + LAYOUT BUGFIXES (320px–1080px)
+   ========================================================================== */
+
+/* 3D Viewport Touch-Friendly Zoom Buttons */
+.stage-zoom-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 4;
+}
+
+.zoom-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-gold);
+  background: rgba(13, 12, 11, 0.86);
+  color: var(--gold-light);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.zoom-btn:active {
+  transform: scale(0.92);
+  background: rgba(207, 169, 110, 0.24);
+}
+
+/* Animated Burger -> X state */
+.burger.open span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.burger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.burger.open span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* Prevent iOS Safari auto-zoom on form fields & lock background scroll in modals */
+.form-field input,
+.form-field select,
+.form-field textarea {
+  font-size: 16px;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+body.modal-open .floating-dock,
+body.nav-open .floating-dock {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 16px, 0);
+}
+
+.floating-dock {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Use svh only on desktop so mobile/tablet stay compact right below header */
+@media (min-width: 1025px) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+}
+@media (max-width: 1024px) {
+  .hero {
+    min-height: auto;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   TOUCH / MOBILE / TABLET ZERO-LAG GPU MODE (<= 1080px or coarse touch)
+   Eliminates expensive full-screen grain & heavy backdrop-filter scroll lag!
+   ========================================================================== */
+@media (max-width: 1080px), (pointer: coarse) {
+  body::after {
+    display: none !important;
+  }
+
+  .hero-bg-photo {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  /* Replace heavy GPU backdrop-filter blur on mobile/tablet with crisp fast solid glass */
+  .header.scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(13, 12, 11, 0.96);
+  }
+
+  .nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(16, 14, 12, 0.98);
+  }
+
+  .hero-3d-stage,
+  .hero-badge,
+  .hero-3d-hint,
+  .hud-tag,
+  .compare-badge,
+  .b2b-overlay-stat,
+  .dock-btn,
+  .btn-outline {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .hero-3d-stage {
+    background: linear-gradient(155deg, #1b1815, #0f0d0c);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Disable hover-only spotlight gradient on touch devices */
+  .spotlight-card::before {
+    display: none !important;
+  }
+
+  /* Faster, snappier reveal transitions on mobile */
+  .reveal {
+    transition-duration: 0.55s;
+  }
+}
+
+/* ==========================================================================
+   TABLET POLISH (641px - 1080px: iPad Portrait, iPad Air, Galaxy Tab)
+   ========================================================================== */
+@media (min-width: 641px) and (max-width: 1080px) {
+  .section {
+    padding: 84px 0;
+  }
+
+  .hero {
+    padding: 108px 0 60px;
+  }
+
+  .hero-3d-stage {
+    max-width: 640px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .viewport-panel {
+    max-width: 720px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .calc-panel {
+    max-width: 720px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .studio-category-tabs {
+    justify-content: center;
+  }
+
+  /* Balance 5-card Process Grid on 2-col tablet: 5th card spans full row */
+  .process-grid .process-card:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
+  /* Balance 3-card Reviews Grid on tablet: 2 + 1 centered full width */
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reviews-grid .review-card:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .compare-grid {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .b2b-grid {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .footer {
+    padding-bottom: 64px;
+  }
+}
+
+/* ==========================================================================
+   SMALL PHONE EDGE-CASE POLISH (<= 520px & <= 380px)
+   ========================================================================== */
+@media (max-width: 520px) {
+  /* Move B2B overlay stats cleanly below image on narrow phones so photo stays visible */
+  .b2b-overlay-stat {
+    position: static;
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid var(--border-gold);
+    background: #141210;
+    padding: 14px 16px;
+  }
+
+  .b2b-overlay-stat div strong {
+    font-size: 1rem;
+  }
+
+  .offer-banner {
+    padding: 24px 18px;
+  }
+
+  .bank-badge-lg {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.84rem;
+    padding: 11px 14px;
+  }
+
+  .card-body {
+    padding: 18px 16px;
+  }
+
+  .card-title {
+    font-size: 1.48rem;
+  }
+
+  .card-footer {
+    flex-wrap: wrap;
+  }
+
+  .card-footer .btn {
+    width: 100%;
+  }
+
+  .viewport-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .viewport-cams {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+
+  .cam-btn {
+    text-align: center;
+    padding: 7px 4px;
+    font-size: 0.7rem;
+  }
+
+  .swatch-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .footer {
+    padding: 56px 0 88px;
+  }
+}
+
+@media (max-width: 380px) {
+  .option-grid,
+  .option-grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-3d-switcher {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
