@@ -60,6 +60,9 @@ export const CATEGORIES: ('Все' | ProductCategory)[] = [
   'Спальня',
 ];
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const asset = (path: string) => `${BASE_PATH}${path}`;
+
 export const PRODUCTS: Product[] = [
   {
     id: 'elo-01',
@@ -72,7 +75,7 @@ export const PRODUCTS: Product[] = [
     reviewsCount: 48,
     badge: 'Флагман',
     backdrop: '#F3ECE1',
-    image: '/images/cat-sofa.webp',
+    image: asset('/images/cat-sofa.webp'),
     modelVariant: 'lounge-chair',
     description:
       'Скульптурное кресло с выверенным углом посадки 104°. Каркас из массива американского ореха с ЧПУ-стыковкой ±0.1 мм и обивка бельгийским букле Anti-Claw.',
@@ -113,7 +116,7 @@ export const PRODUCTS: Product[] = [
     reviewsCount: 84,
     badge: 'Хит Алматы',
     backdrop: '#E8EDE6',
-    image: '/images/hero-kitchen.webp',
+    image: asset('/images/hero-kitchen.webp'),
     modelVariant: 'kitchen-island',
     description:
       'Архитектурная кухня до потолка без видимых ручек (система Gola). 6-слойная сатиновая эмаль, кварцевый агломерат и скрытый врезной профиль LED 3000K.',
@@ -153,7 +156,7 @@ export const PRODUCTS: Product[] = [
     reviewsCount: 61,
     badge: 'LED-датчик',
     backdrop: '#E7EFF6',
-    image: '/images/cat-wardrobe.webp',
+    image: asset('/images/cat-wardrobe.webp'),
     modelVariant: 'wardrobe-glass',
     description:
       'Встроенный шкаф-гардеробная с ультратонким алюминиевым профилем и закалённым стеклом бронза 4 мм. Автоматическая вертикальная LED-подсветка при открывании.',
@@ -189,7 +192,7 @@ export const PRODUCTS: Product[] = [
     reviewsCount: 39,
     badge: 'Новинка',
     backdrop: '#F3ECE1',
-    image: '/images/cat-sofa.webp',
+    image: asset('/images/cat-sofa.webp'),
     modelVariant: 'modular-sofa',
     description:
       'Глубокий модульный диван для современной гостиной. Свободная перестановка секций, обволакивающая посадка Memory Foam и защита ткани от когтей домашних животных.',
@@ -224,7 +227,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsCount: 52,
     backdrop: '#E8EDE6',
-    image: '/images/cat-bed.webp',
+    image: asset('/images/cat-bed.webp'),
     modelVariant: 'platform-bed',
     description:
       'Интерьерная кровать с архитектурным стеновым изголовьем, парящими прикроватными тумбами и контурной тёплой подсветкой цоколя 3000K.',
@@ -259,7 +262,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsCount: 34,
     backdrop: '#F3ECE1',
-    image: '/images/cat-vanity.webp',
+    image: asset('/images/cat-vanity.webp'),
     modelVariant: 'vanity-console',
     description:
       'Изящная бьюти-консоль с рифлёным дубовым фасадом, столешницей под натуральный травертин, тонкими латунными опорами и круглым LED-зеркалом.',
@@ -294,7 +297,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsCount: 29,
     backdrop: '#E7EFF6',
-    image: '/images/cat-tvzone.webp',
+    image: asset('/images/cat-tvzone.webp'),
     modelVariant: 'tv-monolith',
     description:
       'Цельная архитектурная стена гостиной: парящая консоль из травертина и шпона ореха, акустические дубовые рейки, тёмный мрамор и скрытые кабель-каналы.',
@@ -327,7 +330,7 @@ export const PRODUCTS: Product[] = [
     rating: 5.0,
     reviewsCount: 22,
     backdrop: '#E8EDE6',
-    image: '/images/workshop-cnc.webp',
+    image: asset('/images/workshop-cnc.webp'),
     modelVariant: 'dining-table',
     description:
       'Архитектурный обеденный стол со скошенной фаской 45° и массивными цилиндрическими опорами. Идеальный центр кухни-гостиной на 6–8 персон.',
